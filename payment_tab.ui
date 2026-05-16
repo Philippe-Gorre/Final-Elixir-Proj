@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>820</width>
+    <height>500</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Payment</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    QWidget#Form {
+      background-color: #f8fafc;
+    }
+   </string>
+  </property>
+
+  <!-- ═══════════════════════════════════════════════
+       ROOT HORIZONTAL LAYOUT  (left panel | right panel)
+       ═══════════════════════════════════════════════ -->
+  <layout class="QHBoxLayout" name="rootLayout">
+   <property name="spacing"><number>0</number></property>
+   <property name="leftMargin"><number>0</number></property>
+   <property name="topMargin"><number>0</number></property>
+   <property name="rightMargin"><number>0</number></property>
+   <property name="bottomMargin"><number>0</number></property>
+
+   <!-- ────────────────────────────────────────────
+        LEFT PANEL  (white card, fixed 340 px wide)
+        ──────────────────────────────────────────── -->
+   <item>
+    <widget class="QFrame" name="leftPanel">
+     <property name="minimumWidth"><number>340</number></property>
+     <property name="maximumWidth"><number>340</number></property>
+     <property name="styleSheet">
+      <string notr="true">
+       QFrame#leftPanel {
+         background-color: #ffffff;
+         border-right: 1px solid #e2e8f0;
+       }
+      </string>
+     </property>
+
+     <layout class="QVBoxLayout" name="leftLayout">
+      <property name="spacing"><number>0</number></property>
+      <property name="leftMargin"><number>36</number></property>
+      <property name="topMargin"><number>36</number></property>
+      <property name="rightMargin"><number>36</number></property>
+      <property name="bottomMargin"><number>36</number></property>
+
+      <!-- ── Header block ── -->
+      <item>
+       <widget class="QLabel" name="label">
+        <property name="text"><string>Payment</string></property>
+        <property name="styleSheet">
+         <string notr="true">
+          font-size: 26px;
+          font-weight: 800;
+          color: #0f172a;
+          letter-spacing: -0.5px;
+         </string>
+        </property>
+       </widget>
+      </item>
+
+      <item>
+       <widget class="QLabel" name="label_sub">
+        <property name="text"><string>Complete the transaction below</string></property>
+        <property name="styleSheet">
+         <string notr="true">
+          font-size: 13px;
+          color: #94a3b8;
+          margin-top: 2px;
+          margin-bottom: 28px;
+         </string>
+        </property>
+       </widget>
+      </item>
+
+      <!-- ── Divider ── -->
+      <item>
+       <widget class="Line" name="line">
+        <property name="orientation">
+         <enum>Qt::Orientation::Horizontal</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: #e2e8f0;</string>
+        </property>
+       </widget>
+      </item>
+
+      <item><spacer><property name="sizeHint" stdset="0"><size><width>0</width><height>20</height></size></property><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property></spacer></item>
+
+      <!-- ── Patient Name ── -->
+      <item>
+       <widget class="QLabel" name="label_2">
+        <property name="text"><string>Patient Name</string></property>
+        <property name="styleSheet">
+         <string notr="true">
+          font-size: 11px;
+          font-weight: 700;
+          color: #64748b;
+          letter-spacing: 0.8px;
+          text-transform: uppercase;
+          margin-bottom: 6px;
+         </string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="pat_fullname">
+        <property name="placeholderText"><string>Patient full name</string></property>
+        <property name="minimumHeight"><number>44</number></property>
+        <property name="styleSheet">
+         <string notr="true">
+          QLineEdit {
+            background: #f1f5f9;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0 14px;
+            font-size: 14px;
+            color: #0f172a;
+          }
+          QLineEdit:focus {
+            border: 1.5px solid #6366f1;
+            background: #ffffff;
+          }
+         </string>
+        </property>
+       </widget>
+      </item>
+
+      <item><spacer><property name="sizeHint" stdset="0"><size><width>0</width><height>16</height></size></property><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property></spacer></item>
+
+      <!-- ── Mode of Payment ── -->
+      <item>
+       <widget class="QLabel" name="label_4">
+        <property name="text"><string>Mode of Payment</string></property>
+        <property name="styleSheet">
+         <string notr="true">
+          font-size: 11px;
+          font-weight: 700;
+          color: #64748b;
+          letter-spacing: 0.8px;
+          text-transform: uppercase;
+          margin-bottom: 6px;
+         </string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="mop_label">
+        <property name="minimumHeight"><number>44</number></property>
+        <property name="styleSheet">
+         <string notr="true">
+          QComboBox {
+            background: #f1f5f9;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0 14px;
+            font-size: 14px;
+            color: #0f172a;
+          }
+          QComboBox:focus {
+            border: 1.5px solid #6366f1;
+            background: #ffffff;
+          }
+          QComboBox::drop-down {
+            border: none;
+            width: 32px;
+          }
+          QComboBox QAbstractItemView {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            color: #0f172a;
+            selection-background-color: #ede9fe;
+            selection-color: #4f46e5;
+            font-size: 13px;
+            padding: 4px;
+            outline: none;
+          }
+          QComboBox::item {
+            color: #0f172a;
+            background: #ffffff;
+          }
+          QComboBox::item:selected {
+            color: #4f46e5;
+            background: #ede9fe;
+          }
+         </string>
+        </property>
+       </widget>
+      </item>
+
+      <item><spacer><property name="sizeHint" stdset="0"><size><width>0</width><height>16</height></size></property><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property></spacer></item>
+
+      <!-- ── Amount ── -->
+      <item>
+       <widget class="QLabel" name="label_5">
+        <property name="text"><string>Amount (Philippine Peso)</string></property>
+        <property name="styleSheet">
+         <string notr="true">
+          font-size: 11px;
+          font-weight: 700;
+          color: #64748b;
+          letter-spacing: 0.8px;
+          text-transform: uppercase;
+          margin-bottom: 6px;
+         </string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="amount_input">
+        <property name="placeholderText"><string>0.00</string></property>
+        <property name="minimumHeight"><number>44</number></property>
+        <property name="styleSheet">
+         <string notr="true">
+          QLineEdit {
+            background: #f1f5f9;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0 14px;
+            font-size: 14px;
+            color: #0f172a;
+          }
+          QLineEdit:focus {
+            border: 1.5px solid #6366f1;
+            background: #ffffff;
+          }
+         </string>
+        </property>
+       </widget>
+      </item>
+
+      <item><spacer><property name="sizeHint" stdset="0"><size><width>0</width><height>12</height></size></property><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property></spacer></item>
+
+      <!-- ── Balance Summary Frame ── -->
+      <item>
+       <widget class="QFrame" name="balanceFrame">
+        <property name="styleSheet">
+         <string notr="true">
+          QFrame#balanceFrame {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+          }
+         </string>
+        </property>
+        <layout class="QVBoxLayout" name="balanceLayout">
+         <property name="leftMargin"><number>14</number></property>
+         <property name="topMargin"><number>10</number></property>
+         <property name="rightMargin"><number>14</number></property>
+         <property name="bottomMargin"><number>10</number></property>
+         <property name="spacing"><number>6</number></property>
+
+         <!-- Total Due row -->
+         <item>
+          <layout class="QHBoxLayout" name="rowTotalDue">
+           <item>
+            <widget class="QLabel" name="lbl_total_due_title">
+             <property name="text"><string>Total Due</string></property>
+             <property name="styleSheet"><string notr="true">font-size:12px; color:#64748b;</string></property>
+            </widget>
+           </item>
+           <item>
+            <spacer><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeType"><enum>QSizePolicy::Expanding</enum></property><property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property></spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_total_due">
+             <property name="text"><string>₱ 0.00</string></property>
+             <property name="styleSheet"><string notr="true">font-size:12px; font-weight:700; color:#0f172a;</string></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+
+         <!-- Amount Paid row -->
+         <item>
+          <layout class="QHBoxLayout" name="rowAmountPaid">
+           <item>
+            <widget class="QLabel" name="lbl_paid_title">
+             <property name="text"><string>Amount Paid</string></property>
+             <property name="styleSheet"><string notr="true">font-size:12px; color:#64748b;</string></property>
+            </widget>
+           </item>
+           <item>
+            <spacer><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeType"><enum>QSizePolicy::Expanding</enum></property><property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property></spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_amount_paid">
+             <property name="text"><string>₱ 0.00</string></property>
+             <property name="styleSheet"><string notr="true">font-size:12px; font-weight:700; color:#16a34a;</string></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+
+         <!-- Divider line -->
+         <item>
+          <widget class="Line" name="balanceLine">
+           <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+           <property name="styleSheet"><string notr="true">color:#e2e8f0;</string></property>
+          </widget>
+         </item>
+
+         <!-- Remaining Balance row -->
+         <item>
+          <layout class="QHBoxLayout" name="rowRemaining">
+           <item>
+            <widget class="QLabel" name="lbl_remaining_title">
+             <property name="text"><string>Remaining Balance</string></property>
+             <property name="styleSheet"><string notr="true">font-size:12px; font-weight:700; color:#0f172a;</string></property>
+            </widget>
+           </item>
+           <item>
+            <spacer><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeType"><enum>QSizePolicy::Expanding</enum></property><property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property></spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_remaining">
+             <property name="text"><string>₱ 0.00</string></property>
+             <property name="styleSheet"><string notr="true">font-size:13px; font-weight:800; color:#dc2626;</string></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+
+        </layout>
+       </widget>
+      </item>
+
+      <item><spacer><property name="sizeHint" stdset="0"><size><width>0</width><height>12</height></size></property><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property></spacer></item>
+
+      <!-- ── Amount Display Card ── -->
+      <item>
+       <widget class="QFrame" name="amountCard">
+        <property name="minimumHeight"><number>72</number></property>
+        <property name="styleSheet">
+         <string notr="true">
+          QFrame#amountCard {
+            background: qlineargradient(x1:0,y1:0,x2:1,y2:1,
+              stop:0 #4f46e5, stop:1 #7c3aed);
+            border-radius: 14px;
+          }
+         </string>
+        </property>
+        <layout class="QVBoxLayout" name="amountCardLayout">
+         <property name="leftMargin"><number>20</number></property>
+         <property name="topMargin"><number>12</number></property>
+         <property name="rightMargin"><number>20</number></property>
+         <property name="bottomMargin"><number>12</number></property>
+         <item>
+          <widget class="QLabel" name="amountCardLabel">
+           <property name="text"><string>Total Amount</string></property>
+           <property name="styleSheet">
+            <string notr="true">
+             font-size: 11px;
+             color: rgba(255,255,255,0.7);
+             font-weight: 600;
+             letter-spacing: 0.6px;
+             background: transparent;
+            </string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="payment_amount">
+           <property name="text"><string>₱ 0.00</string></property>
+           <property name="styleSheet">
+            <string notr="true">
+             font-size: 28px;
+             font-weight: 800;
+             color: #ffffff;
+             background: transparent;
+             letter-spacing: -0.5px;
+            </string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+
+      <item><spacer><property name="sizeHint" stdset="0"><size><width>0</width><height>20</height></size></property><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property></spacer></item>
+
+      <!-- ── Pay Button ── -->
+      <item>
+       <widget class="QPushButton" name="pay_button">
+        <property name="text"><string>Confirm Payment</string></property>
+        <property name="minimumHeight"><number>50</number></property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">
+          QPushButton {
+            background: qlineargradient(x1:0,y1:0,x2:1,y2:0,
+              stop:0 #4f46e5, stop:1 #7c3aed);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            letter-spacing: 0.3px;
+          }
+          QPushButton:hover {
+            background: qlineargradient(x1:0,y1:0,x2:1,y2:0,
+              stop:0 #4338ca, stop:1 #6d28d9);
+          }
+          QPushButton:pressed {
+            background: #3730a3;
+          }
+         </string>
+        </property>
+       </widget>
+      </item>
+
+      <!-- Push content up -->
+      <item>
+       <spacer>
+        <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+        <property name="sizeType"><enum>QSizePolicy::Expanding</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property>
+       </spacer>
+      </item>
+
+     </layout>
+    </widget>
+   </item>
+
+   <!-- ────────────────────────────────────────────
+        RIGHT PANEL  (light grey background)
+        ──────────────────────────────────────────── -->
+   <item>
+    <widget class="QWidget" name="rightPanel">
+     <property name="styleSheet">
+      <string notr="true">
+       QWidget#rightPanel {
+         background-color: #f8fafc;
+       }
+      </string>
+     </property>
+     <layout class="QVBoxLayout" name="rightLayout">
+      <property name="spacing"><number>0</number></property>
+      <property name="leftMargin"><number>36</number></property>
+      <property name="topMargin"><number>36</number></property>
+      <property name="rightMargin"><number>36</number></property>
+      <property name="bottomMargin"><number>36</number></property>
+
+      <!-- ── Section header row ── -->
+      <item>
+       <layout class="QHBoxLayout" name="summaryHeaderLayout">
+        <item>
+         <widget class="QLabel" name="label_6">
+          <property name="text"><string>Appointment Summary</string></property>
+          <property name="styleSheet">
+           <string notr="true">
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+           </string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer>
+          <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+          <property name="sizeType"><enum>QSizePolicy::Expanding</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+
+      <item>
+       <widget class="QLabel" name="summarySubLabel">
+        <property name="text"><string>Scheduled visits for this patient</string></property>
+        <property name="styleSheet">
+         <string notr="true">
+          font-size: 12px;
+          color: #94a3b8;
+          margin-top: 2px;
+          margin-bottom: 18px;
+         </string>
+        </property>
+       </widget>
+      </item>
+
+      <!-- ── List view card ── -->
+      <item>
+       <widget class="QFrame" name="listFrame">
+        <property name="styleSheet">
+         <string notr="true">
+          QFrame#listFrame {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+          }
+         </string>
+        </property>
+        <layout class="QVBoxLayout" name="listFrameLayout">
+         <property name="leftMargin"><number>0</number></property>
+         <property name="topMargin"><number>0</number></property>
+         <property name="rightMargin"><number>0</number></property>
+         <property name="bottomMargin"><number>0</number></property>
+         <item>
+          <widget class="QListView" name="listView">
+           <property name="styleSheet">
+            <string notr="true">
+             QListView {
+               background: transparent;
+               border: none;
+               border-radius: 16px;
+               padding: 12px 8px;
+               font-size: 13px;
+               color: #334155;
+               outline: none;
+             }
+             QListView::item {
+               padding: 10px 16px;
+               border-bottom: 1px solid #f1f5f9;
+               border-radius: 8px;
+             }
+             QListView::item:selected {
+               background: #ede9fe;
+               color: #4f46e5;
+               border: none;
+             }
+             QListView::item:hover:!selected {
+               background: #f8fafc;
+             }
+            </string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+
+     </layout>
+    </widget>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

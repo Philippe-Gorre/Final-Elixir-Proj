@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>logintab</class>
+ <widget class="QWidget" name="logintab">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>480</width>
+    <height>340</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>ELIXIR — Sign In</string>
+  </property>
+  <property name="styleSheet">
+   <string>
+QWidget#logintab {
+    background-color: #0D1117;
+}
+
+QLabel#title_label {
+    color: #D4AF37;
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    qproperty-alignment: AlignCenter;
+}
+
+QLabel#subtitle_label {
+    color: #6E7681;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    qproperty-alignment: AlignCenter;
+}
+
+QFrame#separator {
+    color: #21262D;
+    background-color: #21262D;
+    border: none;
+    max-height: 1px;
+}
+
+QLabel#login_label,
+QLabel#password_label {
+    color: #6E7681;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+QLineEdit#user_line,
+QLineEdit#pass_line {
+    background-color: #161B22;
+    border: 1px solid #30363D;
+    border-radius: 6px;
+    padding: 9px 14px;
+    color: #CDD9E5;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 13px;
+    selection-background-color: #D4AF37;
+    selection-color: #0D1117;
+}
+
+QLineEdit#user_line:focus,
+QLineEdit#pass_line:focus {
+    border: 1px solid #D4AF37;
+    background-color: #1C2128;
+    color: #E6EDF3;
+}
+
+QLineEdit#user_line:hover,
+QLineEdit#pass_line:hover {
+    border: 1px solid #484F58;
+}
+
+QPushButton#login_button {
+    background-color: #D4AF37;
+    color: #0D1117;
+    border: none;
+    border-radius: 6px;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    padding: 0px;
+}
+
+QPushButton#login_button:hover {
+    background-color: #E8C84A;
+}
+
+QPushButton#login_button:pressed {
+    background-color: #B89A28;
+}
+
+QPushButton#cancel_button {
+    background-color: transparent;
+    color: #6E7681;
+    border: 1px solid #30363D;
+    border-radius: 6px;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    padding: 0px;
+}
+
+QPushButton#cancel_button:hover {
+    border: 1px solid #6E7681;
+    color: #CDD9E5;
+    background-color: #161B22;
+}
+
+QPushButton#cancel_button:pressed {
+    background-color: #21262D;
+}
+
+QCheckBox#checkbox {
+    color: #6E7681;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 11px;
+    spacing: 7px;
+}
+
+QCheckBox#checkbox:hover {
+    color: #CDD9E5;
+}
+
+QCheckBox#checkbox::indicator {
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+    border: 1px solid #30363D;
+    background-color: #161B22;
+}
+
+QCheckBox#checkbox::indicator:hover {
+    border: 1px solid #6E7681;
+}
+
+QCheckBox#checkbox::indicator:checked {
+    background-color: #D4AF37;
+    border: 1px solid #D4AF37;
+    image: url(none);
+}
+   </string>
+  </property>
+
+  <!-- Title: ELIXIR -->
+  <widget class="QLabel" name="title_label">
+   <property name="geometry">
+    <rect>
+     <x>140</x>
+     <y>22</y>
+     <width>200</width>
+     <height>36</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>ELIXIR</string>
+   </property>
+  </widget>
+
+  <!-- Subtitle -->
+  <widget class="QLabel" name="subtitle_label">
+   <property name="geometry">
+    <rect>
+     <x>140</x>
+     <y>60</y>
+     <width>200</width>
+     <height>18</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>SIGN IN TO CONTINUE</string>
+   </property>
+  </widget>
+
+  <!-- Separator line -->
+  <widget class="QFrame" name="separator">
+   <property name="geometry">
+    <rect>
+     <x>70</x>
+     <y>92</y>
+     <width>340</width>
+     <height>1</height>
+    </rect>
+   </property>
+   <property name="frameShape">
+    <enum>QFrame::Shape::HLine</enum>
+   </property>
+   <property name="frameShadow">
+    <enum>QFrame::Shadow::Plain</enum>
+   </property>
+  </widget>
+
+  <!-- Login label -->
+  <widget class="QLabel" name="login_label">
+   <property name="geometry">
+    <rect>
+     <x>70</x>
+     <y>108</y>
+     <width>340</width>
+     <height>15</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>USERNAME</string>
+   </property>
+  </widget>
+
+  <!-- Login input -->
+  <widget class="QLineEdit" name="user_line">
+   <property name="geometry">
+    <rect>
+     <x>70</x>
+     <y>125</y>
+     <width>340</width>
+     <height>38</height>
+    </rect>
+   </property>
+   <property name="placeholderText">
+    <string>Enter your username</string>
+   </property>
+   <property name="text">
+    <string></string>
+   </property>
+  </widget>
+
+  <!-- Password label -->
+  <widget class="QLabel" name="password_label">
+   <property name="geometry">
+    <rect>
+     <x>70</x>
+     <y>176</y>
+     <width>340</width>
+     <height>15</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>PASSWORD</string>
+   </property>
+  </widget>
+
+  <!-- Password input -->
+  <widget class="QLineEdit" name="pass_line">
+   <property name="geometry">
+    <rect>
+     <x>70</x>
+     <y>193</y>
+     <width>340</width>
+     <height>38</height>
+    </rect>
+   </property>
+   <property name="placeholderText">
+    <string>Enter your password</string>
+   </property>
+   <property name="text">
+    <string></string>
+   </property>
+   <property name="echoMode">
+    <enum>QLineEdit::EchoMode::Password</enum>
+   </property>
+  </widget>
+
+  <!-- Remember me checkbox -->
+  <widget class="QCheckBox" name="checkbox">
+   <property name="geometry">
+    <rect>
+     <x>70</x>
+     <y>245</y>
+     <width>130</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Remember me</string>
+   </property>
+  </widget>
+
+  <!-- Cancel button -->
+  <widget class="QPushButton" name="cancel_button">
+   <property name="geometry">
+    <rect>
+     <x>200</x>
+     <y>280</y>
+     <width>110</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>CANCEL</string>
+   </property>
+   <property name="cursor">
+    <cursorShape>PointingHandCursor</cursorShape>
+   </property>
+  </widget>
+
+  <!-- Login button -->
+  <widget class="QPushButton" name="login_button">
+   <property name="geometry">
+    <rect>
+     <x>322</x>
+     <y>280</y>
+     <width>110</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>SIGN IN</string>
+   </property>
+   <property name="cursor">
+    <cursorShape>PointingHandCursor</cursorShape>
+   </property>
+   <property name="default">
+    <bool>true</bool>
+   </property>
+  </widget>
+
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
